@@ -128,7 +128,8 @@
     .tap-pointer-label { text-align: center; font-size: 11.5px; font-weight: 900; color: var(--gold-light); margin-bottom: 8px; }
 
     .cta-running-border { border-radius: 16px; padding: 3px; background: linear-gradient(90deg, #10b981, var(--gold), #10b981); }
-    .cta-btn-main { width: 100%; background: #047857; color: #fff; border: none; border-radius: 13px; padding: 15px 18px; font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .cta-btn-main { width: 100%; background: #047857; color: #fff; border: none; border-radius: 13px; padding: 15px 18px; font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; touch-action: manipulation; }
+    .cta-btn-main:active { transform: scale(0.98); }
 
     .steps-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 16px; }
     .step-card { flex: 1; background: #180509; border: 1px solid rgba(255, 42, 67, 0.45); border-radius: 14px; padding: 14px 6px; text-align: center; }
@@ -245,7 +246,7 @@
         </div>
         <div class="tap-pointer-label">&#9660; TAP BUTTON BELOW TO PAY &amp; UNLOCK &#9660;</div>
         <div class="cta-running-border">
-          <button type="button" class="cta-btn-main" onclick="triggerDirectCheckout()"><span>BUY NOW AT ₹99</span><span>→</span></button>
+          <button type="button" class="cta-btn-main" data-checkout-btn onclick="triggerDirectCheckout()"><span>BUY NOW AT ₹99</span><span>→</span></button>
         </div>
       </div>
 
@@ -283,7 +284,7 @@
     </div>
     <div class="sticky-cta-wrap">
       <div class="cta-running-border">
-        <button type="button" class="cta-btn-main" onclick="triggerDirectCheckout()"><span>BUY NOW</span><span>→</span></button>
+        <button type="button" class="cta-btn-main" data-checkout-btn onclick="triggerDirectCheckout()"><span>BUY NOW</span><span>→</span></button>
       </div>
     </div>
   </div>
@@ -291,6 +292,20 @@
   <script>
     const PURCHASE_FIRED_KEY = "a2zcontent_purchase_tracked_v1";
     let isRedirectingToCheckout = false;
+    let checkoutResetTimer = null;
+
+    function resetCheckoutState() {
+      isRedirectingToCheckout = false;
+      if (checkoutResetTimer) {
+        clearTimeout(checkoutResetTimer);
+        checkoutResetTimer = null;
+      }
+      document.querySelectorAll("[data-checkout-btn]").forEach(function(btn) {
+        btn.disabled = false;
+        btn.style.pointerEvents = "auto";
+        btn.style.opacity = "1";
+      });
+    }
 
     document.getElementById("priceDisplay").textContent = SITE_CONFIG.salePriceText;
     document.getElementById("mrpDisplay").textContent = SITE_CONFIG.mrpPriceText;
@@ -314,9 +329,25 @@
     function triggerDirectCheckout() {
       if (isRedirectingToCheckout) return;
       isRedirectingToCheckout = true;
+      document.querySelectorAll("[data-checkout-btn]").forEach(function(btn) {
+        btn.style.pointerEvents = "none";
+      });
+
       trackMetaEvent("InitiateCheckout", { value: SITE_CONFIG.numericAmount, currency: "INR", content_name: "Indian 2026 Video Collection" });
+
+      checkoutResetTimer = setTimeout(resetCheckoutState, 1200);
       window.location.href = SITE_CONFIG.checkoutUrl;
     }
+
+    window.addEventListener("pageshow", function() {
+      resetCheckoutState();
+    });
+    window.addEventListener("pagehide", function() {
+      resetCheckoutState();
+    });
+    document.addEventListener("visibilitychange", function() {
+      if (document.visibilityState === "visible") resetCheckoutState();
+    });
 
     let totalSeconds = 15 * 60;
     setInterval(function() {
