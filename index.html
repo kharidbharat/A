@@ -6,42 +6,37 @@
   <title>Indian 2026 - Premium Video Collection</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Montserrat:ital,wght@0,800;0,900;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Montserrat:ital,wght@0,800;0,900;1,900&display=swap" rel="stylesheet">
 
   <script>
-    // ==========================================
-    // LOCKED CONFIG (Lakw Link + Single Pixel 1164522619806658)
-    // ==========================================
     const SITE_CONFIG = {
       checkoutUrl: "https://superprofile.bio/vp/Lakw?checkout=true",
-      deliveryLinkBase64: "aHR0cHM6Ly9kcml2ZS5nb29nbGUuY29t", // https://drive.google.com
+      deliveryLinkBase64: "aHR0cHM6Ly9kcml2ZS5nb29nbGUuY29t",
       salePriceText: "₹99",
       mrpPriceText: "₹699",
       numericAmount: 99,
       heroBannerUrl: "banner.png",
       previewUrl: "Preview.png",
-      pixelIds: [
-        "1164522619806658"
-      ]
+      pixelIds: ["1164522619806658"]
     };
   </script>
 
-  <!-- Meta Pixel Code -->
+  <!-- Non-blocking Meta Pixel Code -->
   <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
+    (function() {
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
 
-    const uniquePixels = [...new Set(SITE_CONFIG.pixelIds.map(id => String(id).trim()).filter(Boolean))];
-    uniquePixels.forEach(function(id) {
-      fbq('init', id);
-    });
-    fbq('track', 'PageView');
+      var uniquePixels = [...new Set(SITE_CONFIG.pixelIds.map(function(id){ return String(id).trim(); }).filter(Boolean))];
+      uniquePixels.forEach(function(id) { fbq('init', id); });
+      fbq('track', 'PageView');
+    })();
   </script>
   <noscript>
     <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1164522619806658&ev=PageView&noscript=1" />
@@ -50,7 +45,6 @@
   <style>
     :root {
       --bg-dark: #0b0204;
-      --card-bg: #180509;
       --crimson: #ff1e38;
       --crimson-bright: #ff334b;
       --border-crimson: rgba(255, 42, 67, 0.55);
@@ -59,790 +53,314 @@
       --text-white: #ffffff;
       --text-muted: #d6c3c7;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      background-color: var(--bg-dark);
+      background: var(--bg-dark);
       color: var(--text-white);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       display: flex;
       justify-content: center;
       min-height: 100vh;
       overflow-x: hidden;
     }
-
-    .app-container {
-      width: 100%;
-      max-width: 440px;
-      background: var(--bg-dark);
-      position: relative;
-      padding-bottom: 104px;
-      box-shadow: 0 0 55px rgba(255, 30, 56, 0.16);
-    }
-
-    /* Post-Payment Only View */
-    .post-payment-only-screen {
-      display: none;
-      width: 100%;
-      max-width: 440px;
-      min-height: 100vh;
-      padding: 28px 18px;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 50% 25%, rgba(16, 185, 129, 0.18), rgba(11, 2, 4, 0.98));
-    }
-
-    body.payment-success-mode .app-container,
-    body.payment-success-mode .buyer-toast,
-    body.payment-success-mode .sticky-bottom-bar {
-      display: none !important;
-    }
-
-    body.payment-success-mode .post-payment-only-screen {
-      display: flex !important;
-    }
-
-    .unlock-card {
-      width: 100%;
-      background: linear-gradient(135deg, #052e16 0%, #064e3b 100%);
-      border: 2px solid #22c55e;
-      border-radius: 22px;
-      padding: 26px 20px;
-      text-align: center;
-      box-shadow: 0 0 34px rgba(34, 197, 94, 0.35);
-    }
-
-    .unlock-badge {
-      display: inline-block;
-      background: #22c55e;
-      color: #052e16;
-      font-size: 11.5px;
-      font-weight: 900;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .unlock-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 22px;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .unlock-sub {
-      font-size: 13.5px;
-      color: #d1fae5;
-      margin-bottom: 20px;
-      line-height: 1.5;
-    }
-
-    .drive-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      background: #16a34a;
-      color: #ffffff;
-      text-decoration: none;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 15px;
-      font-weight: 900;
-      padding: 15px 20px;
-      border-radius: 999px;
-      border: 1.5px solid #86efac;
-      box-shadow: 0 6px 22px rgba(22, 163, 74, 0.5);
-    }
-
-    /* Hero Section */
-    .hero-wrapper {
-      position: relative;
-      width: 100%;
-      padding: 16px 18px 20px;
-      background: radial-gradient(circle at 75% 20%, rgba(210, 20, 45, 0.38), rgba(11, 2, 4, 0.98));
-      overflow: hidden;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .play-logo {
-      width: 40px;
-      height: 40px;
-      background: linear-gradient(135deg, #ff2a43, #b80b20);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 15px rgba(255, 30, 56, 0.5);
-    }
-
-    .brand-text {
-      line-height: 1.05;
-    }
-
-    .brand-text .title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .brand-text .year {
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--gold);
-    }
-
-    .premium-pill {
-      background: rgba(24, 5, 9, 0.9);
-      border: 1.5px solid var(--gold);
-      color: var(--gold-light);
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 6px 15px;
-      border-radius: 999px;
-      box-shadow: 0 0 14px rgba(245, 185, 53, 0.25);
-    }
-
-    .banner-frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1.5px solid var(--border-crimson);
-      margin-bottom: 14px;
-      background: linear-gradient(135deg, #2b070e 0%, #4d0c18 50%, #190307 100%);
-      box-shadow: 0 8px 24px rgba(255, 30, 56, 0.25);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .banner-frame img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-    .banner-fallback {
-      padding: 20px 16px;
-      text-align: center;
-      display: none;
-    }
-
-    .banner-fallback.show {
-      display: block;
-    }
-
-    .banner-fallback-tag {
-      display: inline-block;
-      background: var(--gold);
-      color: #140900;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .banner-fallback-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 19px;
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.25;
-    }
-
-    .timer-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: linear-gradient(90deg, rgba(255, 30, 56, 0.18), rgba(245, 185, 53, 0.16));
-      border: 1px solid rgba(245, 185, 53, 0.55);
-      border-radius: 12px;
-      padding: 9px 14px;
-      margin-bottom: 14px;
-    }
-
-    .timer-label {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--gold-light);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ff2a43;
-      box-shadow: 0 0 8px #ff2a43;
-      animation: blinkDot 1s infinite;
-    }
-
-    @keyframes blinkDot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
-    }
-
-    .timer-boxes {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 14px;
-      color: #ffffff;
-    }
-
-    .t-box {
-      background: #2b070e;
-      border: 1px solid var(--gold);
-      padding: 3px 7px;
-      border-radius: 6px;
-      min-width: 30px;
-      text-align: center;
-      color: var(--gold-light);
-    }
-
-    .badge-group {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      margin-bottom: 8px;
-    }
-
-    .crown-icon {
-      margin-left: 16px;
-      margin-bottom: -2px;
-      filter: drop-shadow(0 2px 6px rgba(245, 185, 53, 0.5));
-    }
-
-    .lang-pill {
-      background: rgba(24, 15, 4, 0.85);
-      border: 1.5px solid var(--gold);
-      color: var(--gold);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 4px 18px;
-      border-radius: 999px;
-      box-shadow: 0 0 12px rgba(245, 185, 53, 0.25);
-    }
-
-    .main-headline {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 36px;
-      line-height: 1.05;
-      letter-spacing: -0.4px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
-    }
-
-    .main-headline .white-line {
-      display: block;
-      color: #ffffff;
-    }
-
-    .main-headline .red-italic {
-      display: block;
-      font-style: italic;
-      color: var(--crimson-bright);
-      text-shadow: 0 0 22px rgba(255, 30, 56, 0.55);
-    }
-
-    .feature-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-      margin-bottom: 6px;
-    }
-
-    .feature-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .feature-icon {
-      width: 28px;
-      height: 28px;
-      min-width: 28px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ff2a43, #b80b20);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 12px rgba(255, 30, 56, 0.6);
-    }
-
-    .body-section {
-      padding: 0 16px;
-      position: relative;
-      z-index: 3;
-    }
-
-    /* 16:10 Preview Card */
-    .preview-card {
-      background: linear-gradient(180deg, #1b0509 0%, #100305 100%);
-      border: 1.5px solid var(--border-crimson);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 18px;
-      box-shadow: 0 0 20px rgba(255, 30, 56, 0.18);
-    }
-
-    .preview-label {
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      margin-bottom: 8px;
-    }
-
-    .preview-img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      display: block;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid rgba(245, 185, 53, 0.35);
-      background: #140307;
-    }
-
-    .trust-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: linear-gradient(180deg, #1b0509 0%, #100305 100%);
-      border: 1.5px solid var(--border-crimson);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
-      box-shadow: 0 0 20px rgba(255, 30, 56, 0.18);
-    }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #ffffff;
-    }
-
-    .trust-divider {
-      width: 1px;
-      height: 18px;
-      background: rgba(255, 42, 67, 0.35);
-    }
-
-    .price-card {
-      background: linear-gradient(135deg, #1c050a 0%, #100205 100%);
-      border: 1.8px solid var(--crimson-bright);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 0 28px rgba(255, 30, 56, 0.25);
-    }
-
-    .price-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .price-left {
-      flex: 1;
-      padding-right: 12px;
-    }
-
-    .price-left p {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 14.5px;
-      font-weight: 900;
-      line-height: 1.25;
-      color: #ffffff;
-      text-transform: uppercase;
-    }
-
-    .price-left .highlight-gold {
-      color: var(--gold);
-    }
-
-    .price-divider {
-      width: 1.5px;
-      height: 76px;
-      background: linear-gradient(180deg, transparent, var(--gold), transparent);
-      margin-right: 16px;
-    }
-
-    .price-right {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-width: 110px;
-    }
-
-    .just-at-badge {
-      background: linear-gradient(180deg, #ffe07d 0%, #f5b935 100%);
-      color: #140900;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 3px 12px;
-      border-radius: 6px;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
-      box-shadow: 0 2px 10px rgba(245, 185, 53, 0.4);
-    }
-
-    .mrp-cut {
-      font-size: 15px;
-      font-weight: 800;
-      color: #b59ea3;
-      text-decoration: line-through;
-      margin-bottom: 2px;
-    }
-
-    .price-amount {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 40px;
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1;
-      text-shadow: 0 0 15px rgba(245, 185, 53, 0.35);
-    }
-
-    .tap-pointer-label {
-      text-align: center;
-      font-size: 11.5px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      color: var(--gold-light);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
-
-    @property --border-angle {
-      syntax: "<angle>";
-      inherits: true;
-      initial-value: 0deg;
-    }
-
-    @keyframes spinBorder {
-      to {
-        --border-angle: 360deg;
-      }
-    }
-
-    .cta-running-border {
-      position: relative;
-      border-radius: 16px;
-      padding: 3.5px;
-      background: conic-gradient(
-        from var(--border-angle),
-        #064e3b 0deg,
-        #10b981 90deg,
-        #ffffff 145deg,
-        #f5b935 200deg,
-        #10b981 280deg,
-        #064e3b 360deg
-      );
-      animation: spinBorder 2.2s linear infinite;
-      box-shadow: 0 0 26px rgba(16, 185, 129, 0.5), 0 0 14px rgba(245, 185, 53, 0.35);
-    }
-
-    .cta-btn-main {
-      width: 100%;
-      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 13px;
-      padding: 15px 18px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .steps-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .step-card {
-      flex: 1;
-      background: linear-gradient(180deg, #1b0509 0%, #0f0205 100%);
-      border: 1px solid rgba(255, 42, 67, 0.45);
-      border-radius: 14px;
-      padding: 14px 6px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
-    }
-
-    .step-icon-box {
-      width: 36px;
-      height: 36px;
-      margin: 0 auto 8px;
-      border-radius: 10px;
-      background: rgba(255, 30, 56, 0.16);
-      border: 1px solid rgba(255, 42, 67, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-    }
-
-    .step-card.active-step .step-icon-box {
-      background: var(--crimson);
-      color: #ffffff;
-      border-radius: 50%;
-      box-shadow: 0 0 14px rgba(255, 30, 56, 0.65);
-    }
-
-    .step-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.2;
-      margin-bottom: 3px;
-    }
-
-    .step-sub {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      line-height: 1.2;
-    }
-
-    .step-arrow {
-      color: var(--gold);
-      font-size: 14px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .security-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .sec-box {
-      background: #140307;
-      border: 1px solid rgba(255, 42, 67, 0.35);
-      border-radius: 12px;
-      padding: 10px 8px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .sec-box svg {
-      flex-shrink: 0;
-      color: var(--gold);
-    }
-
-    .sec-text {
-      font-size: 10.5px;
-      font-weight: 700;
-      line-height: 1.2;
-      color: #f0e1e4;
-    }
-
-    .info-note-box {
-      background: #140307;
-      border: 1px dashed rgba(245, 185, 53, 0.55);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-      font-size: 12px;
-      color: #f0e1e4;
-      margin-bottom: 16px;
-      line-height: 1.45;
-    }
-
-    .footer {
-      text-align: center;
-      font-size: 11.5px;
-      color: #8c7378;
-      padding-top: 4px;
-    }
-
-    .buyer-toast {
-      position: fixed;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      bottom: 88px;
-      width: calc(100% - 32px);
-      max-width: 408px;
-      background: rgba(24, 5, 9, 0.96);
-      border: 1px solid var(--gold);
-      border-radius: 12px;
-      padding: 9px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-      z-index: 998;
-    }
-
-    .buyer-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .buyer-avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--crimson), var(--gold));
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .buyer-info {
-      font-size: 11.5px;
-      line-height: 1.25;
-      color: #ffffff;
-    }
-
-    .buyer-info span {
-      color: #4ade80;
-      font-weight: 800;
-    }
-
-    .buyer-time {
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-
-    .sticky-bottom-bar {
-      position: fixed;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: 0;
-      width: 100%;
-      max-width: 440px;
-      background: rgba(16, 3, 6, 0.97);
-      backdrop-filter: blur(10px);
-      border-top: 1.5px solid var(--crimson-bright);
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      z-index: 999;
-      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.88);
-    }
-
-    .sticky-price-group {
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-    }
-
-    .sticky-price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-
-    .sticky-sale {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 23px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .sticky-mrp {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #b59ea3;
-      text-decoration: line-through;
-    }
-
-    .sticky-note {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .sticky-cta-wrap {
-      flex: 1;
-    }
-
-    .sticky-cta-wrap .cta-running-border {
-      border-radius: 12px;
-      padding: 3px;
-    }
-
-    .sticky-cta-wrap .cta-btn-main {
-      border-radius: 9px;
-      padding: 11px 14px;
-      font-size: 13.5px;
-    }
+    .app-container { width: 100%; max-width: 440px; background: var(--bg-dark); position: relative; padding-bottom: 104px; }
+    .post-payment-only-screen { display: none; width: 100%; max-width: 440px; min-height: 100vh; padding: 28px 18px; align-items: center; justify-content: center; background: #052e16; }
+    body.payment-success-mode .app-container, body.payment-success-mode .buyer-toast, body.payment-success-mode .sticky-bottom-bar { display: none !important; }
+    body.payment-success-mode .post-payment-only-screen { display: flex !important; }
+    .unlock-card { width: 100%; background: #064e3b; border: 2px solid #22c55e; border-radius: 22px; padding: 26px 20px; text-align: center; }
+    .unlock-badge { display: inline-block; background: #22c55e; color: #052e16; font-size: 11.5px; font-weight: 900; padding: 5px 14px; border-radius: 999px; margin-bottom: 12px; }
+    .unlock-title { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+    .unlock-sub { font-size: 13.5px; color: #d1fae5; margin-bottom: 20px; line-height: 1.5; }
+    .drive-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: #16a34a; color: #fff; text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 900; padding: 15px 20px; border-radius: 999px; border: 1.5px solid #86efac; }
+
+    .hero-wrapper { padding: 16px 18px 20px; background: radial-gradient(circle at 75% 20%, rgba(210, 20, 45, 0.35), #0b0204 75%); }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .play-logo { width: 40px; height: 40px; background: linear-gradient(135deg, #ff2a43, #b80b20); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .brand-text .title { font-size: 18px; font-weight: 800; line-height: 1.05; }
+    .brand-text .year { font-size: 18px; font-weight: 900; color: var(--gold); line-height: 1.05; }
+    .premium-pill { background: #180509; border: 1.5px solid var(--gold); color: var(--gold-light); font-size: 12.5px; font-weight: 800; padding: 6px 15px; border-radius: 999px; }
+
+    .banner-frame { width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--border-crimson); margin-bottom: 14px; background: #2b070e; display: flex; align-items: center; justify-content: center; }
+    .banner-frame img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .banner-fallback { padding: 20px 16px; text-align: center; display: none; }
+    .banner-fallback.show { display: block; }
+    .banner-fallback-tag { display: inline-block; background: var(--gold); color: #140900; font-size: 11px; font-weight: 900; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; }
+    .banner-fallback-title { font-family: 'Montserrat', sans-serif; font-size: 19px; font-weight: 900; }
+
+    .timer-strip { display: flex; align-items: center; justify-content: space-between; background: rgba(255, 30, 56, 0.16); border: 1px solid rgba(245, 185, 53, 0.55); border-radius: 12px; padding: 9px 14px; margin-bottom: 14px; }
+    .timer-label { font-size: 12px; font-weight: 800; color: var(--gold-light); display: flex; align-items: center; gap: 6px; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff2a43; }
+    .timer-boxes { display: flex; align-items: center; gap: 5px; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 14px; }
+    .t-box { background: #2b070e; border: 1px solid var(--gold); padding: 3px 7px; border-radius: 6px; min-width: 30px; text-align: center; color: var(--gold-light); }
+
+    .badge-group { display: inline-flex; flex-direction: column; align-items: flex-start; margin-bottom: 8px; }
+    .crown-icon { margin-left: 16px; margin-bottom: -2px; }
+    .lang-pill { background: #180f04; border: 1.5px solid var(--gold); color: var(--gold); font-size: 13px; font-weight: 700; padding: 4px 18px; border-radius: 999px; }
+
+    .main-headline { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 36px; line-height: 1.05; text-transform: uppercase; margin-bottom: 20px; }
+    .main-headline .white-line { display: block; }
+    .main-headline .red-italic { display: block; font-style: italic; color: var(--crimson-bright); }
+
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+    .feature-item { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; }
+    .feature-icon { width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background: linear-gradient(135deg, #ff2a43, #b80b20); display: flex; align-items: center; justify-content: center; }
+
+    .body-section { padding: 0 16px; }
+    .preview-card { background: #180509; border: 1.5px solid var(--border-crimson); border-radius: 16px; padding: 12px; margin-bottom: 18px; }
+    .preview-label { font-size: 11px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 8px; }
+    .preview-img { width: 100%; aspect-ratio: 16 / 10; display: block; object-fit: cover; border-radius: 12px; border: 1px solid rgba(245, 185, 53, 0.35); background: #140307; }
+
+    .trust-strip { display: flex; align-items: center; justify-content: space-between; background: #180509; border: 1.5px solid var(--border-crimson); border-radius: 14px; padding: 12px 14px; margin-bottom: 18px; }
+    .trust-item { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; }
+    .trust-divider { width: 1px; height: 18px; background: rgba(255, 42, 67, 0.35); }
+
+    .price-card { background: #180509; border: 1.8px solid var(--crimson-bright); border-radius: 20px; padding: 18px; margin-bottom: 18px; }
+    .price-top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .price-left { flex: 1; padding-right: 12px; }
+    .price-left p { font-family: 'Montserrat', sans-serif; font-size: 14.5px; font-weight: 900; line-height: 1.25; text-transform: uppercase; }
+    .price-left .highlight-gold { color: var(--gold); }
+    .price-divider { width: 1.5px; height: 76px; background: var(--gold); margin-right: 16px; opacity: 0.7; }
+    .price-right { display: flex; flex-direction: column; align-items: center; min-width: 110px; }
+    .just-at-badge { background: var(--gold); color: #140900; font-size: 11px; font-weight: 900; padding: 3px 12px; border-radius: 6px; margin-bottom: 4px; }
+    .mrp-cut { font-size: 15px; font-weight: 800; color: #b59ea3; text-decoration: line-through; margin-bottom: 2px; }
+    .price-amount { font-family: 'Montserrat', sans-serif; font-size: 40px; font-weight: 900; line-height: 1; }
+    .tap-pointer-label { text-align: center; font-size: 11.5px; font-weight: 900; color: var(--gold-light); margin-bottom: 8px; }
+
+    .cta-running-border { border-radius: 16px; padding: 3px; background: linear-gradient(90deg, #10b981, var(--gold), #10b981); }
+    .cta-btn-main { width: 100%; background: #047857; color: #fff; border: none; border-radius: 13px; padding: 15px 18px; font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+    .steps-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 16px; }
+    .step-card { flex: 1; background: #180509; border: 1px solid rgba(255, 42, 67, 0.45); border-radius: 14px; padding: 14px 6px; text-align: center; }
+    .step-icon-box { width: 36px; height: 36px; margin: 0 auto 8px; border-radius: 10px; background: rgba(255, 30, 56, 0.16); border: 1px solid rgba(255, 42, 67, 0.45); display: flex; align-items: center; justify-content: center; color: var(--gold); }
+    .step-card.active-step .step-icon-box { background: var(--crimson); color: #fff; border-radius: 50%; }
+    .step-title { font-size: 12.5px; font-weight: 800; line-height: 1.2; margin-bottom: 3px; }
+    .step-sub { font-size: 10.5px; font-weight: 600; color: var(--text-muted); line-height: 1.2; }
+    .step-arrow { color: var(--gold); font-size: 14px; font-weight: 700; }
+
+    .security-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .sec-box { background: #140307; border: 1px solid rgba(255, 42, 67, 0.35); border-radius: 12px; padding: 10px 8px; display: flex; align-items: center; gap: 7px; }
+    .sec-box svg { flex-shrink: 0; color: var(--gold); }
+    .sec-text { font-size: 10.5px; font-weight: 700; line-height: 1.2; color: #f0e1e4; }
+
+    .info-note-box { background: #140307; border: 1px dashed rgba(245, 185, 53, 0.55); border-radius: 12px; padding: 12px; text-align: center; font-size: 12px; color: #f0e1e4; margin-bottom: 16px; line-height: 1.45; }
+    .footer { text-align: center; font-size: 11.5px; color: #8c7378; padding-top: 4px; }
+
+    .buyer-toast { position: fixed; left: 50%; transform: translateX(-50%) translateY(20px); bottom: 88px; width: calc(100% - 32px); max-width: 408px; background: #180509; border: 1px solid var(--gold); border-radius: 12px; padding: 9px 12px; display: flex; align-items: center; gap: 10px; opacity: 0; pointer-events: none; transition: opacity 0.35s ease, transform 0.35s ease; z-index: 998; }
+    .buyer-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .buyer-avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--crimson), var(--gold)); color: #fff; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .buyer-info { font-size: 11.5px; line-height: 1.25; }
+    .buyer-info span { color: #4ade80; font-weight: 800; }
+    .buyer-time { font-size: 10px; color: var(--text-muted); }
+
+    .sticky-bottom-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 440px; background: #100306; border-top: 1.5px solid var(--crimson-bright); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 999; }
+    .sticky-price-group { display: flex; flex-direction: column; flex-shrink: 0; }
+    .sticky-price-row { display: flex; align-items: baseline; gap: 6px; }
+    .sticky-sale { font-family: 'Montserrat', sans-serif; font-size: 23px; font-weight: 900; }
+    .sticky-mrp { font-size: 12.5px; font-weight: 700; color: #b59ea3; text-decoration: line-through; }
+    .sticky-note { font-size: 10px; font-weight: 800; color: var(--gold); }
+    .sticky-cta-wrap { flex: 1; }
+    .sticky-cta-wrap .cta-running-border { border-radius: 12px; padding: 2.5px; }
+    .sticky-cta-wrap .cta-btn-main { border-radius: 9.5px; padding: 11px 14px; font-size: 13.5px; }
   </style>
 </head>
 <body>
-  <!-- Post-Payment Only Screen -->
   <div class="post-payment-only-screen">
     <div id="bundleUnlockCard" class="unlock-card">
       <span class="unlock-badge">Payment Verified</span>
       <div class="unlock-title">Access Unlocked!</div>
-      <div class="unlock-sub">
-        Aapka payment successful ho gaya hai. Neeche button par click karke apna bundle open karei
+      <div class="unlock-sub">Aapka payment successful ho gaya hai. Neeche button par click karke apna bundle open karein:</div>
+      <a id="unlockedDriveLink" href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="drive-btn">
+        <span>OPEN GOOGLE DRIVE BUNDLE</span><span>→</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <div class="hero-wrapper">
+      <div class="top-bar">
+        <div class="brand-left">
+          <div class="play-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="brand-text"><div class="title">Indian</div><div class="year">2026</div></div>
+        </div>
+        <div class="premium-pill">Premium</div>
+      </div>
+
+      <div class="banner-frame">
+        <img id="heroImg" src="banner.png" alt="Indian 2026 Video Collection Banner" decoding="async" fetchpriority="high" onerror="this.style.display='none'; document.getElementById('bannerFallback').classList.add('show');" />
+        <div id="bannerFallback" class="banner-fallback">
+          <span class="banner-fallback-tag">INSTANT BUNDLE ACCESS</span>
+          <div class="banner-fallback-title">INDIAN 2026 VIR@L MM$ VIDEOS</div>
+        </div>
+      </div>
+
+      <div class="timer-strip">
+        <div class="timer-label"><span class="live-dot"></span><span>OFFER ENDS IN:</span></div>
+        <div class="timer-boxes"><span class="t-box" id="tMin">14</span>:<span class="t-box" id="tSec">59</span></div>
+      </div>
+
+      <div class="badge-group">
+        <svg class="crown-icon" width="22" height="18" viewBox="0 0 24 24" fill="#f5b935"><path d="M2 19h20v2H2v-2zm1.5-11L8 12l4-7 4 7 4.5-4-1.5 9H5L3.5 8z"/></svg>
+        <div class="lang-pill">Hindi</div>
+      </div>
+
+      <h1 class="main-headline">
+        <span class="white-line">INDIAN</span>
+        <span class="red-italic">VIR@L MM$</span>
+        <span class="white-line">VIDEOS</span>
+      </h1>
+
+      <ul class="feature-list">
+        <li class="feature-item"><span class="feature-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span>Latest &amp; Viral Indian Videos</span></li>
+        <li class="feature-item"><span class="feature-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></span><span>Exclusive Private Collection</span></li>
+        <li class="feature-item"><span class="feature-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></span><span>Bh@bhi MM$</span></li>
+        <li class="feature-item"><span class="feature-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></span><span>C0llege G!rl MM$</span></li>
+        <li class="feature-item"><span class="feature-icon" style="font-size:9px;font-weight:900;">HD</span><span>C3lebrity MM$</span></li>
+      </ul>
+    </div>
+
+    <div class="body-section">
+      <div class="preview-card" id="previewSection">
+        <div class="preview-label">Bundle Preview</div>
+        <img id="previewImg" class="preview-img" src="Preview.png" alt="Bundle Preview" loading="lazy" decoding="async" onerror="document.getElementById('previewSection').style.display='none';" />
+      </div>
+
+      <div class="trust-strip">
+        <div class="trust-item"><span>GENUINE</span></div>
+        <div class="trust-divider"></div>
+        <div class="trust-item"><span>VERIFIED</span></div>
+        <div class="trust-divider"></div>
+        <div class="trust-item"><span>PRIVATE</span></div>
+      </div>
+
+      <div class="price-card" id="mainCheckoutBox">
+        <div class="price-top-row">
+          <div class="price-left"><p>GET FULL<br>ACCESS<br>OF FULL<br>VIDEOS <span class="highlight-gold">MM$<br>HINDI</span></p></div>
+          <div class="price-divider"></div>
+          <div class="price-right">
+            <span class="just-at-badge">JUST AT</span>
+            <span class="mrp-cut" id="mrpDisplay">₹699</span>
+            <span class="price-amount" id="priceDisplay">₹99</span>
+          </div>
+        </div>
+        <div class="tap-pointer-label">&#9660; TAP BUTTON BELOW TO PAY &amp; UNLOCK &#9660;</div>
+        <div class="cta-running-border">
+          <button type="button" class="cta-btn-main" onclick="triggerDirectCheckout()"><span>BUY NOW AT ₹99</span><span>→</span></button>
+        </div>
+      </div>
+
+      <div class="steps-row">
+        <div class="step-card"><div class="step-icon-box">₹</div><div class="step-title" id="stepPriceText">Pay ₹99</div><div class="step-sub">(Instant<br>Checkout)</div></div>
+        <span class="step-arrow">&rarr;</span>
+        <div class="step-card active-step"><div class="step-icon-box">✓</div><div class="step-title">Payment<br>Successful</div></div>
+        <span class="step-arrow">&rarr;</span>
+        <div class="step-card"><div class="step-icon-box">▶</div><div class="step-title">Bundle<br>Access</div><div class="step-sub">(Instant)</div></div>
+      </div>
+
+      <div class="security-row">
+        <div class="sec-box"><div class="sec-text">Secure Checkout</div></div>
+        <div class="sec-box"><div class="sec-text">100% Private &amp; Secure</div></div>
+        <div class="sec-box"><div class="sec-text">Instant Unlock</div></div>
+      </div>
+
+      <div class="info-note-box">Payment complete hote hi aapka bundle access link turant unlock ho jayega.</div>
+      <div class="footer">&copy; 2026 Indian 2026. All rights reserved.</div>
+    </div>
+  </div>
+
+  <div id="buyerToast" class="buyer-toast">
+    <div class="buyer-avatar" id="buyerInitial">A</div>
+    <div>
+      <div class="buyer-info" id="buyerText">Abhi Amit (Jaipur) ne <span>₹99 ka bundle khareeda</span></div>
+      <div class="buyer-time" id="buyerTime">Just now • Verified Order</div>
+    </div>
+  </div>
+
+  <div class="sticky-bottom-bar">
+    <div class="sticky-price-group">
+      <div class="sticky-price-row"><span class="sticky-sale" id="stickySalePrice">₹99</span><span class="sticky-mrp" id="stickyMrpPrice">₹699</span></div>
+      <span class="sticky-note">86% OFF • Instant Access</span>
+    </div>
+    <div class="sticky-cta-wrap">
+      <div class="cta-running-border">
+        <button type="button" class="cta-btn-main" onclick="triggerDirectCheckout()"><span>BUY NOW</span><span>→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PURCHASE_FIRED_KEY = "a2zcontent_purchase_tracked_v1";
+    let isRedirectingToCheckout = false;
+
+    document.getElementById("priceDisplay").textContent = SITE_CONFIG.salePriceText;
+    document.getElementById("mrpDisplay").textContent = SITE_CONFIG.mrpPriceText;
+    document.getElementById("stickySalePrice").textContent = SITE_CONFIG.salePriceText;
+    document.getElementById("stickyMrpPrice").textContent = SITE_CONFIG.mrpPriceText;
+    document.getElementById("stepPriceText").textContent = "Pay " + SITE_CONFIG.salePriceText;
+
+    try {
+      const decodedDriveUrl = atob(SITE_CONFIG.deliveryLinkBase64);
+      if (decodedDriveUrl) document.getElementById("unlockedDriveLink").href = decodedDriveUrl;
+    } catch (e) {}
+
+    function trackMetaEvent(eventName, params, eventOpts) {
+      try {
+        if (typeof window.fbq === "function") {
+          eventOpts ? window.fbq("track", eventName, params, eventOpts) : window.fbq("track", eventName, params);
+        }
+      } catch (e) {}
+    }
+
+    function triggerDirectCheckout() {
+      if (isRedirectingToCheckout) return;
+      isRedirectingToCheckout = true;
+      trackMetaEvent("InitiateCheckout", { value: SITE_CONFIG.numericAmount, currency: "INR", content_name: "Indian 2026 Video Collection" });
+      window.location.href = SITE_CONFIG.checkoutUrl;
+    }
+
+    let totalSeconds = 15 * 60;
+    setInterval(function() {
+      totalSeconds = totalSeconds <= 0 ? 15 * 60 : totalSeconds - 1;
+      document.getElementById("tMin").textContent = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+      document.getElementById("tSec").textContent = String(totalSeconds % 60).padStart(2, "0");
+    }, 1000);
+
+    const recentBuyers = [
+      { name: "Amit", city: "Jaipur" }, { name: "Vikram", city: "Delhi" },
+      { name: "Rohit", city: "Indore" }, { name: "Pooja", city: "Lucknow" },
+      { name: "Sandeep", city: "Kota" }, { name: "Anjali", city: "Bhopal" }
+    ];
+    let buyerIdx = 0;
+    const toastEl = document.getElementById("buyerToast");
+    function showNextBuyer() {
+      const b = recentBuyers[buyerIdx++ % recentBuyers.length];
+      document.getElementById("buyerInitial").textContent = b.name.charAt(0);
+      document.getElementById("buyerText").innerHTML = "Abhi " + b.name + " (" + b.city + ") ne <span>" + SITE_CONFIG.salePriceText + " ka bundle khareeda</span>";
+      toastEl.classList.add("show");
+      setTimeout(function() { toastEl.classList.remove("show"); }, 3200);
+    }
+    setTimeout(showNextBuyer, 3000);
+    setInterval(showNextBuyer, 8000);
+
+    (function handlePostPaymentPurchase() {
+      const params = new URLSearchParams(window.location.search);
+      let rawStatus = "";
+      for (const [k, v] of params.entries()) {
+        if (["order_status", "status", "txstatus", "payment_status"].includes(k.toLowerCase())) {
+          rawStatus = String(v || "").trim().toUpperCase();
+          break;
+        }
+      }
+      if (!["PAID", "SUCCESS", "SUCCEEDED", "COMPLETED", "PAYMENT_SUCCESS", "PAYMENT_PAID"].includes(rawStatus)) return;
+      document.body.classList.add("payment-success-mode");
+      const orderRef = params.get("order_id") || params.get("cf_id") || params.get("payment_id") || "DEFAULT_PAID";
+      const dedupeKey = PURCHASE_FIRED_KEY + "_" + orderRef;
+      if (localStorage.getItem(dedupeKey) !== "1") {
+        localStorage.setItem(dedupeKey, "1");
+        trackMetaEvent("Purchase", { value: SITE_CONFIG.numericAmount, currency: "INR", content_name: "Indian 2026 Video Collection" }, { eventID: orderRef });
+      }
+      if (window.history && window.history.replaceState) window.history.replaceState({}, document.title, window.location.pathname);
+    })();
+  </script>
+</body>
+</html>
